@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estoque da cozinha</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="row">
+        <h1>Estoque</h1>
+        <input type="date" id="date" aria-label="Data da contagem">
+        <details class="menu">
+          <summary aria-label="Menu">⋮</summary>
+          <div class="menu-body">
+            <button type="button" id="m-reset">Nova semana (zerar contagem)</button>
+            <button type="button" id="m-export">Exportar backup (.json)</button>
+            <button type="button" id="m-import">Importar backup</button>
+            <button type="button" id="m-defaults" class="danger-text">Restaurar lista padrão</button>
+          </div>
+        </details>
+      </div>
+      <div class="row">
+        <input type="search" id="search" placeholder="Buscar item ou fornecedor">
+      </div>
+      <div class="row toolbar">
+        <label class="chk"><input type="checkbox" id="pending"> Só não contados</label>
+        <button type="button" id="edit-toggle">Editar lista</button>
+      </div>
+      <div class="progress"><div id="bar"></div><span id="progress-text"></span></div>
+    </header>
+
+    <main id="list"></main>
+
+    <footer class="bottom">
+      <button type="button" id="pdf" class="primary">Gerar PDF do estoque</button>
+    </footer>
+  </div>
+
+  <div id="report"></div>
+  <datalist id="cats"></datalist>
+  <input type="file" id="import" accept="application/json,.json" hidden>
+  <script src="app.js"></script>
+</body>
+</html>

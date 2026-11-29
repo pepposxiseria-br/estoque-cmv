@@ -1,0 +1,143 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #fff;
+  --text: #1c1e21;
+  --muted: #6b7280;
+  --line: #e1e4e8;
+  --accent: #d9480f;
+  --ok: #2b8a3e;
+  --danger: #c92a2a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 76px;
+}
+button { font: inherit; cursor: pointer; }
+input, textarea, button { font-family: inherit; }
+
+/* Cabeçalho */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px 8px;
+}
+.row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.row h1 { font-size: 1.15rem; margin: 0; flex: 1; }
+.top input[type="date"], .top input[type="search"] {
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 16px; background: #fff;
+}
+.top input[type="search"] { flex: 1; }
+.toolbar { justify-content: space-between; }
+.chk { display: flex; align-items: center; gap: 6px; font-size: .9rem; }
+.chk input { width: 18px; height: 18px; }
+#edit-toggle {
+  border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 12px; font-size: .9rem;
+}
+body.editing #edit-toggle { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.progress { position: relative; height: 18px; background: var(--line); border-radius: 9px; overflow: hidden; }
+#bar { height: 100%; width: 0; background: var(--ok); transition: width .2s; }
+#progress-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 600; color: #111;
+}
+
+/* Menu */
+.menu { position: relative; }
+.menu summary {
+  list-style: none; cursor: pointer; font-size: 1.4rem; line-height: 1;
+  padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line);
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu-body {
+  position: absolute; right: 0; top: 110%; width: 250px; background: #fff; border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.12); padding: 6px; display: flex; flex-direction: column;
+}
+.menu-body button { background: none; border: 0; text-align: left; padding: 11px 10px; border-radius: 6px; font-size: .95rem; }
+.menu-body button:active { background: var(--bg); }
+.danger-text { color: var(--danger); }
+
+/* Lista */
+main { padding: 10px 12px; max-width: 760px; margin: 0 auto; }
+.cat h2 {
+  font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+  margin: 18px 4px 8px; display: flex; justify-content: space-between;
+}
+.item {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 8px; position: relative;
+}
+.item.done { border-left: 4px solid var(--ok); }
+.item-head { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+.name { font-weight: 600; font-size: .98rem; }
+.meta { color: var(--muted); font-size: .8rem; margin-top: 2px; }
+.icon { border: 0; background: none; font-size: 1.2rem; padding: 2px 6px; }
+.qrow { display: flex; gap: 10px; margin-top: 8px; }
+.qfield { flex: 1; min-width: 0; }
+.qlabel { display: block; font-size: .75rem; color: var(--muted); margin-bottom: 3px; }
+.stepper { display: flex; align-items: stretch; }
+.stepper button {
+  width: 44px; font-size: 1.3rem; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+}
+.stepper button:first-child { border-radius: 8px 0 0 8px; }
+.stepper button:last-child { border-radius: 0 8px 8px 0; }
+.stepper input {
+  flex: 1; min-width: 0; width: 100%; text-align: center; font-size: 18px; font-weight: 600;
+  border: 1px solid var(--line); border-left: 0; border-right: 0; padding: 10px 4px;
+}
+textarea {
+  width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-size: 16px; resize: vertical;
+}
+
+/* Edição */
+.editgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.editgrid label { display: flex; flex-direction: column; font-size: .75rem; color: var(--muted); gap: 3px; }
+.editgrid label.full, .editgrid .full { grid-column: 1 / -1; }
+.editgrid input[type="text"] {
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-size: 16px; color: var(--text);
+}
+.editgrid label.chk { flex-direction: row; align-items: center; color: var(--text); font-size: .85rem; }
+.danger {
+  border: 1px solid var(--danger); color: var(--danger); background: #fff; border-radius: 8px; padding: 8px; grid-column: 1 / -1;
+}
+.add-btn {
+  width: 100%; border: 1px dashed var(--muted); background: transparent; color: var(--muted);
+  border-radius: 10px; padding: 10px; margin-bottom: 8px;
+}
+.empty { text-align: center; color: var(--muted); padding: 30px 0; }
+
+/* Rodapé */
+.bottom {
+  position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); z-index: 10;
+}
+.primary {
+  width: 100%; max-width: 760px; display: block; margin: 0 auto; background: var(--accent); color: #fff;
+  border: 0; border-radius: 10px; padding: 14px; font-size: 1rem; font-weight: 600;
+}
+
+/* Relatório (só aparece na impressão / PDF) */
+#report { display: none; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; padding: 0; color: #000; }
+  #app { display: none !important; }
+  #report { display: block; font-size: 10.5pt; }
+  #report h1 { font-size: 16pt; margin: 0 0 2mm; }
+  #report h2 { font-size: 11.5pt; margin: 6mm 0 2mm; padding-bottom: 1mm; border-bottom: 1.5px solid #000; page-break-after: avoid; }
+  #report .rep-meta { margin: 0 0 3mm; color: #333; }
+  #report h3 { font-size: 10pt; margin: 3mm 0 1mm; color: #333; }
+  #report table { width: 100%; border-collapse: collapse; margin-bottom: 2mm; }
+  #report th, #report td { border: 1px solid #999; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+  #report th { background: #eee; }
+  #report td.n, #report th.n { text-align: right; white-space: nowrap; }
+  #report tr { page-break-inside: avoid; }
+  #report .uncounted { margin-top: 6mm; font-size: 9.5pt; color: #333; }
+}
